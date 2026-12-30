@@ -1,22 +1,55 @@
-[![CI](https://github.com/GnomeMan4201/LANimals/actions/workflows/ci.yml/badge.svg)](https://github.com/GnomeMan4201/LANimals/actions/workflows/ci.yml)
-
 <p align="center">
-  <img src="assets/logos/LANimals.png" alt="LANimals" width="380"/>
+  <img src="assets/logos/LANimals.png" alt="LANimals" width="160"/>
 </p>
 
 # LANimals
 
-**Local network intelligence platform — self-hosted, operator-driven, terminal-native.**
+**See every device on your home or lab network, and get flagged when something new or changed shows up.**
 
-LANimals discovers devices inside an explicitly approved private LAN scope, keeps durable host/service/event history, surfaces identity changes for review, fingerprints services, scores explainable risk signals, and exposes the resulting state through a local browser console and CLI.
-
-The supported product is the **self-hosted LANimals appliance**. The public/hosted site is a representative workflow surface only: a normal hosted browser cannot directly inspect a visitor's LAN, so hosted mode never claims that it can.
-
+[![CI](https://github.com/GnomeMan4201/LANimals/actions/workflows/ci.yml/badge.svg)](https://github.com/GnomeMan4201/LANimals/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#)
 [![Version](https://img.shields.io/badge/version-2.1.0-maroon.svg)](VERSION)
 
+LANimals is a self-hosted LAN scanner for Linux with a local browser console. It maps the devices on a network you approve, remembers them between scans, and asks you to accept or defer anything new. Your scan history stays on your machine.
+
+![LANimals browser console showing a network map with synthetic demo data](assets/console_demo.png)
+
+*The browser console with built-in synthetic demo data.*
+
+## Quick start
+
+On Ubuntu, Debian or Pop!_OS:
+
+```bash
+sudo apt install git python3-venv nmap iproute2
+git clone https://github.com/GnomeMan4201/LANimals.git
+cd LANimals
+./install.sh
+./bin/lanimals start
+```
+
+The installer asks which private network you want to approve. Then open `http://127.0.0.1:8080` and click **Full Discovery**. Nothing is scanned until you do.
+
+**Just looking?** Start it with sample data instead of a real scan:
+
+```bash
+LANIMALS_DEMO_MODE=1 ./bin/lanimals start
+```
+
+Only scan networks you own or have permission to test.
+
+## What it does
+
+- **Maps your network:** finds devices with nmap and ARP, and draws them as an interactive graph
+- **Flags new or changed devices:** compares MAC addresses with the baseline you've accepted
+- **Shows what's running:** identifies services and matches them to known CVEs
+- **Explains its risk scores:** lists the reasons behind each score
+- **Keeps a record:** saves history, notes and events in SQLite, with HTML report export
+
 ## What is real today
+
+The supported product is the **self-hosted LANimals appliance**. The hosted site is a representative demo only: a normal hosted browser cannot directly inspect a visitor's LAN.
 
 | Capability | Self-hosted appliance | Hosted site | Notes |
 |---|---:|---:|---|
@@ -36,12 +69,10 @@ The machine-readable source of truth is [`capabilities.json`](capabilities.json)
 ## Demo
 
 ```bash
-./scripts/demo.sh
+PATH="$PWD/.venv/bin:$PATH" ./scripts/demo.sh
 ```
 
 ![LANimals demo](demo_recordings/demo.gif)
-
-![LANimals Personality Overlay](assets/lanimals_personality_overlay.png)
 
 *Personality overlay mode assigns heuristic interface labels such as scout, mimic, parasite, and leech from configured risk signals. These labels are triage aids, not claims about device intent or behavior.*
 
